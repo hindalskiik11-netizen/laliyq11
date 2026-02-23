@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>صفحة الأسئلة - سباق الخير</title>
+<style>
+
+body{
+  margin:0;
+  min-height:100vh;
+  background-image:url("bg2.jpg");
+  background-size:cover;
+  background-position:center;
+  font-family:Arial;
+  direction:rtl;
+}
+
+
+/* صندوق السؤال */
+.question{
+  background: rgba(255,255,255,0.9);
+  width: fit-content;
+  max-width: 40%;
+  margin: 25px 120px 25px auto;
+  padding: 6px 15px;
+  border-radius: 10px;
+  font-size: 20px;
+  color:#333;
+  box-shadow:0 10px 10px rgba(0,0,0,0.15);
+}
+
+/* الاختيارات */
+.question label{
+  display:block;
+  margin:18px 0;
+  cursor:pointer;
+  padding:6px 10px;
+  border-radius:8px;
+}
+
+.question label:hover{
+  background:#f2efe6;
+}
+
+/* زر الرجوع والتصحيح */
+.back-btn{
+  display:block;
+  width:220px;
+  margin:30px auto;
+  background:#8f9a6b;
+  color:white;
+  padding:15px;
+  text-align:center;
+  border-radius:12px;
+  text-decoration:none;
+  font-size:20px;
+  border:none;
+  cursor:pointer;
+}
+
+.back-btn:hover{
+  background:#6f7a4f;
+}
+
+/* النتيجة */
+#result{
+  text-align:center;
+  font-size:22px;
+  color:#5a5a4f;
+  font-weight:bold;
+}
+
+question{
+  width: 350px !important;
+  max-width: 90% !important;
+  margin-right: 120px !important;
+  margin-left: auto !important;
+  background: rgba(255,255,255,0.9) !important;
+  padding: 20px !important;
+  border-radius: 18px !important;
+}
+
+body{
+  padding-top: 200px !important;
+}
+</style>
+</head>
+
+<body>
+
+
+
+<!-- السؤال الأول -->
+<div class="question">
+<p>1) كم عدد الصلوات المفروضة في اليوم؟</p>
+
+<label><input type="radio" name="q1" value="أربع"> أربع</label>
+<label><input type="radio" name="q1" value="خمس"> خمس</label>
+<label><input type="radio" name="q1" value="ست"> ست</label>
+</div>
+
+<!-- السؤال الثاني -->
+<div class="question">
+<p>2) ما اسم السورة التي تعدل ثلث القرآن؟</p>
+
+<label><input type="radio" name="q2" value="الفاتحة"> الفاتحة</label>
+<label><input type="radio" name="q2" value="الإخلاص"> الإخلاص</label>
+<label><input type="radio" name="q2" value="الناس"> الناس</label>
+</div>
+
+<!-- السؤال الثالث -->
+<div class="question">
+<p>3) في أي شهر يصوم المسلمون؟</p>
+
+<label><input type="radio" name="q3" value="شعبان"> شعبان</label>
+<label><input type="radio" name="q3" value="رمضان"> رمضان</label>
+<label><input type="radio" name="q3" value="رجب"> رجب</label>
+</div>
+
+<!-- زر التصحيح -->
+<button class="back-btn" onclick="checkAnswers()">تصحيح الإجابات</button>
+
+<p id="result"></p>
+
+<!-- زر الرجوع -->
+<a href="saja-index.html" class="back-btn">العودة للرئيسية</a>
+
+<script>
+function checkAnswers(){
+  let score = 0;
+
+  if(document.querySelector('input[name="q1"]:checked')?.value === "خمس"){
+    score++;
+  }
+
+  if(document.querySelector('input[name="q2"]:checked')?.value === "الإخلاص"){
+    score++;
+  }
+
+  if(document.querySelector('input[name="q3"]:checked')?.value === "رمضان"){
+    score++;
+  }
+
+  document.getElementById("result").innerHTML =
+  "درجتك: " + score + " / 3";
+}
+</script>
+
+</body>
+</html>
